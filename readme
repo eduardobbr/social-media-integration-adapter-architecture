@@ -1,0 +1,31 @@
+# social-adapter
+
+Sistema Unificado de Integração de APIs de Mídia Social com Padrão Adapter
+
+## Objetivo
+Interface única para publicar, agendar, deletar e consultar estatísticas em Twitter, Instagram, LinkedIn e TikTok. Usa Adapter + Strategy (agendamento) + Factory (config dinâmica via env). Thread-safe com ScheduledExecutor e ConcurrentHashMap. Resposta genérica com tratamento de erro granular.
+
+## Rodar
+javac -d out $(find src -name "*.java")
+java -cp out sm.app.Demo
+
+## Config por ambiente (opcional)
+TWITTER_TOKEN, IG_APP_ID, IG_APP_SECRET, LINKEDIN_CLIENT_ID, TIKTOK_KEY
+
+## Principais classes
+- sm.core.GerenciadorMidiaSocial (interface unificada)
+- sm.adapters.* (Adapters por plataforma)
+- sm.factory.SocialMediaFactory / ConfigLoader
+- sm.core.Resposta<T>, Publicacao<T>, Estatisticas
+- sm.core.AgendamentoStrategy (AgendarAgora, AgendarParaData)
+
+## Requisitos
+- Não altera vendors (sm.vendors.*)
+- Composition over inheritance (adapters compõem as APIs)
+- Generics: Resposta<T>, Publicacao<T>
+- Thread-safe: ConcurrentHashMap + ScheduledExecutor
+- Erro granular: códigos por plataforma
+
+## Diagramas
+
+O diagrama está na pasta /imgs
